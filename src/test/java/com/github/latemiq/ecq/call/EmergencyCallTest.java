@@ -22,4 +22,14 @@ class EmergencyCallTest {
 
         assertThat(a.getId()).isNotEqualTo(b.getId());
     }
+
+    @Test
+    void assignmentStatusAndDispatcher() {
+        EmergencyCall call = EmergencyCall.register("48124","City", CallType.FIRE, Instant.now());
+
+        call.assignTo("disp-1");
+
+        assertThat(call.getStatus()).isEqualTo(CallStatus.ASSIGNED);
+        assertThat(call.getDispatcherId()).isEqualTo("disp-1");
+    }
 }
