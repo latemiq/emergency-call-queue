@@ -21,6 +21,11 @@ public class EmergencyCall {
         this.createdAt = createdAt;
     }
 
+    public void assignTo(String dispatcherId) {
+        this.dispatcherId = dispatcherId;
+        this.status = CallStatus.ASSIGNED;
+    }
+
     public static EmergencyCall register(String callerNumber, String location, CallType type, Instant now) {
         return new EmergencyCall(UUID.randomUUID(), callerNumber, location, type, CallStatus.WAITING, null, now);
     }
