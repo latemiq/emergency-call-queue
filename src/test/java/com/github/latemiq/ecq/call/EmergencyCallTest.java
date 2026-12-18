@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class EmergencyCallTest {
 
@@ -30,6 +31,17 @@ class EmergencyCallTest {
         call.assignTo("disp-1");
 
         assertThat(call.getStatus()).isEqualTo(CallStatus.ASSIGNED);
+        assertThat(call.getDispatcherId()).isEqualTo("disp-1");
+    }
+
+    @Test
+    void cannotAssignCallTwice() {
+        EmergencyCall call = EmergencyCall.register("48124", "Kraków", CallType.FIRE, Instant.now());
+        call.assignTo("disp-1");
+
+        assertThatThrownBy(() -> call.assignTo("disp-2"))
+                .isInstanceOf(IllegalCallTransitionException.class);
+
         assertThat(call.getDispatcherId()).isEqualTo("disp-1");
     }
 }

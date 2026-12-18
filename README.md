@@ -40,6 +40,11 @@ Integration tests start PostgreSQL in a container, so **Docker must be running**
 - [x] Call lifecycle (`CallStatus`) with unit tests
 - [x] `EmergencyCall` registration with unit tests
 - [ ] `assignTo` / `start` / `close`, rejecting illegal transitions
-- [ ] JPA entities + Flyway migrations (PostgreSQL)
-- [ ] REST API for registering, assigning and closing calls
+- [ ] JPA entities + Flyway migrations (PostgreSQL), repository tests with Testcontainers
+- [ ] REST API for registering, assigning and closing calls (DTOs, validation, proper status codes)
+- [ ] Global error handling (`@RestControllerAdvice`): illegal transition → 409, unknown call → 404
 - [ ] Optimistic locking (`@Version`), so two dispatchers cannot take the same call at once
+- [ ] Docker Compose (app + PostgreSQL) and GitHub Actions CI running all tests
+- [ ] OpenAPI / Swagger UI documentation
+- [ ] Spring Security with roles (dispatcher, supervisor)
+- [ ] Public deployment

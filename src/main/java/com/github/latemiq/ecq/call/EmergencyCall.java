@@ -22,6 +22,9 @@ public class EmergencyCall {
     }
 
     public void assignTo(String dispatcherId) {
+        if (!status.canTransitionTo(CallStatus.ASSIGNED)) {
+            throw new IllegalCallTransitionException(status, CallStatus.ASSIGNED);
+        }
         this.dispatcherId = dispatcherId;
         this.status = CallStatus.ASSIGNED;
     }
